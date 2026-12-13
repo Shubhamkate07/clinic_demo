@@ -94,22 +94,11 @@ export default function App() {
       }
     }
 
-    if (isUsMode) {
-      setFormStatus({
-        state: 'sent',
-        note: `Thank you, ${formData.name}! Your request (${
-          formData.service || 'General Consultation'
-        }) is confirmed in this demo. On the live site, submissions email your front desk directly.`,
-      })
-      setFormData({ name: '', phone: '', service: '', message: '' })
-      return
-    }
-
     // Zero-cost instant WhatsApp inquiry submission
     window.open(buildWhatsAppUrl(config.business.whatsappNumber, summary), '_blank', 'noopener,noreferrer')
     setFormStatus({
       state: 'sent',
-      note: 'Opening WhatsApp with your inquiry details so we can reply right away.',
+      note: 'Opening WhatsApp with your appointment request so we can reply right away.',
     })
   }
 
@@ -546,12 +535,12 @@ export default function App() {
                   style={{ width: '100%' }}
                   disabled={formStatus.state === 'submitting'}
                 >
-                  {isUsMode ? <Calendar size={18} /> : <MessageCircle size={18} />}
+                  <MessageCircle size={18} />
                   <span>
                     {formStatus.state === 'submitting'
                       ? 'Sending...'
                       : isUsMode
-                        ? 'Request Appointment'
+                        ? 'Request Appointment via WhatsApp'
                         : 'Send Inquiry on WhatsApp'}
                   </span>
                 </button>
@@ -586,7 +575,7 @@ export default function App() {
                         <strong>Phone:</strong> <a href={telUrl}>{config.business.phoneDisplay}</a>
                       </div>
                     </div>
-                    {isUsMode ? (
+                    {isUsMode && (
                       <div className="quick-info-row">
                         <Mail size={18} color="var(--primary)" style={{ flexShrink: 0, marginTop: 2 }} />
                         <div>
@@ -596,17 +585,16 @@ export default function App() {
                           </a>
                         </div>
                       </div>
-                    ) : (
-                      <div className="quick-info-row">
-                        <MessageCircle size={18} color="#16a34a" style={{ flexShrink: 0, marginTop: 2 }} />
-                        <div>
-                          <strong>WhatsApp:</strong>{' '}
-                          <a href={waUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#15803d', fontWeight: 600 }}>
-                            Chat instantly for appointments
-                          </a>
-                        </div>
-                      </div>
                     )}
+                    <div className="quick-info-row">
+                      <MessageCircle size={18} color="#16a34a" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <div>
+                        <strong>WhatsApp:</strong>{' '}
+                        <a href={waUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#15803d', fontWeight: 600 }}>
+                          Chat instantly for appointments
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
